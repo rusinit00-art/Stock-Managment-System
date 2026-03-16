@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.electromart1.controller.LoginController">
+   <children>
+      <Label alignment="CENTER" layoutY="-4.0" prefHeight="50.0" prefWidth="800.0" style="-fx-background-color: #3a6699;" text="ELECTROMART LOGIN">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+         <textFill>
+            <LinearGradient endX="1.0" endY="1.0">
+               <stops>
+                  <Stop>
+                     <color>
+                        <Color red="0.03118908405303955" green="0.09065627306699753" blue="0.16842105984687805" />
+                     </color>
+                  </Stop>
+                  <Stop offset="1.0">
+                     <color>
+                        <Color red="1.0" green="1.0" blue="1.0" />
+                     </color>
+                  </Stop>
+               </stops>
+            </LinearGradient>
+         </textFill>
+      </Label>
+      <ImageView fx:id="Login" fitHeight="571.0" fitWidth="800.0" layoutY="39.0" pickOnBounds="true" preserveRatio="true" style="-fx-blend-mode: 517287;">
+         <image>
+            <Image url="@images/download.jpeg" />
+         </image>
+      </ImageView>
+      <TextField fx:id="usernameField" layoutX="63.0" layoutY="162.0" prefHeight="26.0" prefWidth="340.0" style="-fx-background-color: 779db5;" />
+      <Label layoutX="58.0" layoutY="127.0" text="Username or E-mail" textFill="#ecd7d6">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="58.0" layoutY="227.0" text="Password" textFill="#ecd7d6">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <CheckBox layoutX="76.0" layoutY="405.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="16.0" text="CheckBox" />
+      <TextField layoutX="106.0" layoutY="399.0" prefHeight="30.0" prefWidth="131.0" text="Keep me signed in">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <Button fx:id="btnLogin" layoutX="147.0" layoutY="467.0" mnemonicParsing="false" onAction="#login" prefHeight="30.0" prefWidth="67.0" style="-fx-background-color: #8cbffa;" text="Login" textFill="#2e0e0e">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      <Button layoutX="582.0" layoutY="467.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="92.0" style="-fx-background-color: #8cbffa;" text="Register">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      <TextField layoutX="308.0" layoutY="527.0" prefHeight="30.0" prefWidth="190.0" style="-fx-background-color: #e4ecf5;" text="      Forget your password?    ">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <ImageView fx:id="btnlogin" fitHeight="137.0" fitWidth="131.0" layoutX="593.0" layoutY="97.0" pickOnBounds="true" preserveRatio="true" style="-fx-managed: #e4ecf5;">
+         <image>
+            <Image url="@images/download%20(1).jpeg" />
+         </image>
+      </ImageView>
+      <PasswordField fx:id="passwordField" layoutX="62.0" layoutY="254.0" style="-fx-background-color: 779db5;" />
+   </children>
+</AnchorPane>

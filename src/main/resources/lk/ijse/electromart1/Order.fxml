@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #2c4969;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.electromart1.controller.OrderController">
+   <children>
+      <Label alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="70.0" prefWidth="800.0" style="-fx-background-color: #1e3d59;" text="ORDER MANAGEMENT" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+
+      <HBox layoutX="40.0" layoutY="85.0" prefHeight="260.0" prefWidth="720.0" spacing="40.0">
+         <children>
+            <VBox prefWidth="340.0" spacing="8.0">
+               <children>
+                  <Label text="ORDER DETAILS" textFill="#8fb2e4">
+                     <font><Font name="System Bold" size="16.0" /></font>
+                  </Label>
+                  <Label text="Order ID" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <TextField fx:id="txtOrderId" prefHeight="30.0" style="-fx-background-color: #d3dee8; -fx-border-color: #7f8c8d;" />
+                  
+                  <Label text="Order Date" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <DatePicker fx:id="dtOrderDate" prefHeight="30.0" prefWidth="340.0" style="-fx-background-color: #d3dee8;" />
+                  
+                  <Label text="Payment Method" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <HBox spacing="15.0">
+                     <children>
+                        <RadioButton fx:id="rbtnCash" text="Cash" textFill="WHITE">
+                           <toggleGroup><ToggleGroup fx:id="paymentGroup" /></toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbtnCard" text="Card" textFill="WHITE" toggleGroup="$paymentGroup" />
+                        <RadioButton fx:id="rbtnOnline" text="Online" textFill="WHITE" toggleGroup="$paymentGroup" />
+                     </children>
+                  </HBox>
+                  
+                  <Label text="Customer ID" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <ComboBox fx:id="cmbCusId" onAction="#cmbItemOnAction" prefHeight="30.0" prefWidth="340.0" style="-fx-background-color: #d3dee8;" />
+               </children>
+            </VBox>
+
+            <VBox prefWidth="340.0" spacing="8.0">
+               <children>
+                  <Label text="ITEM DETAILS" textFill="#8fb2e4">
+                     <font><Font name="System Bold" size="16.0" /></font>
+                  </Label>
+                  <Label text="Item Code" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <ComboBox fx:id="cmbItemCode" onAction="#cmbItemOnAction" prefHeight="30.0" prefWidth="340.0" style="-fx-background-color: #d3dee8;" />
+                  
+                  <Label text="Item Name" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <TextField fx:id="txtItemName" prefHeight="30.0" style="-fx-background-color: #d3dee8; -fx-border-color: #7f8c8d;" />
+                  
+                  <Label text="Unit Price" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <TextField fx:id="txtUnitPrice" prefHeight="30.0" style="-fx-background-color: #d3dee8; -fx-border-color: #7f8c8d;" />
+                  
+                  <Label text="Quantity" textFill="WHITE"><font><Font name="System Bold" size="13.0" /></font></Label>
+                  <TextField fx:id="txtQty" prefHeight="30.0" style="-fx-background-color: #d3dee8; -fx-border-color: #7f8c8d;" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <Button layoutX="640.0" layoutY="355.0" mnemonicParsing="false" onAction="#btnAddToCartOnAction" prefHeight="32.0" prefWidth="120.0" style="-fx-background-color: #f39c12; -fx-cursor: hand;" text="ADD TO CART" textFill="WHITE">
+         <font><Font name="System Bold" size="13.0" /></font>
+      </Button>
+
+      <TableView fx:id="tblCart" layoutX="40.0" layoutY="400.0" prefHeight="130.0" prefWidth="720.0" style="-fx-background-color: #d3dee8; -fx-control-inner-background: #d3dee8; -fx-border-color: #7f8c8d;">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="100.0" text="ID" />
+            <TableColumn fx:id="colItem" prefWidth="250.0" text="Item" />
+            <TableColumn fx:id="colQty" prefWidth="150.0" text="Qty" />
+            <TableColumn fx:id="colTotal" prefWidth="218.0" text="Total" />
+         </columns>
+      </TableView>
+
+      <HBox alignment="CENTER" layoutX="250.0" layoutY="545.0" spacing="15.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#btnPlaceOrderOnAction" prefHeight="35.0" prefWidth="150.0" style="-fx-background-color: #27ae60; -fx-cursor: hand;" text="PLACE ORDER" textFill="WHITE">
+               <font><Font name="System Bold" size="14.0" /></font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handlePrint" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #7f8c8d; -fx-cursor: hand;" text="PRINT" textFill="WHITE">
+               <font><Font name="System Bold" size="14.0" /></font>
+            </Button>
+         </children>
+      </HBox>
+
+      <Button layoutX="40.0" layoutY="560.0" mnemonicParsing="false" onAction="#backOnAction" prefHeight="26.0" prefWidth="85.0" style="-fx-background-color: #8fb2e4; -fx-cursor: hand;" text="← BACK" textFill="#0c1b2b">
+         <font><Font name="System Bold" size="12.0" /></font>
+      </Button>
+   </children>
+</AnchorPane>

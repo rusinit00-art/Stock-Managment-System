@@ -1,0 +1,79 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="order_report" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9f36a7d1-dff6-48ea-a53f-912e12a3a53f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="order_report"/>
+	<query language="SQL"><![CDATA[SELECT * FROM ORDER_DETAILS]]></query>
+	<field name="ORDER_ID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ORDER_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ORDER_ID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDER_DETAILS"/>
+	</field>
+	<field name="ITEM_ID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ITEM_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ITEM_ID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDER_DETAILS"/>
+	</field>
+	<field name="UNIT_PRICE" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="UNIT_PRICE"/>
+		<property name="com.jaspersoft.studio.field.label" value="UNIT_PRICE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDER_DETAILS"/>
+	</field>
+	<field name="QTY" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="QTY"/>
+		<property name="com.jaspersoft.studio.field.label" value="QTY"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDER_DETAILS"/>
+	</field>
+	<field name="status" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="status"/>
+		<property name="com.jaspersoft.studio.field.label" value="status"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDER_DETAILS"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="958a4154-d7d3-417f-9649-2e76a097a0bb" x="180" y="20" width="200" height="30" fontSize="19.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[ORDER DETAILS]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch">
+		<element kind="staticText" uuid="e99e9ffe-841b-4c87-90fc-171980af2424" x="421" y="4" width="129" height="30" fontSize="14.0" hTextAlign="Center">
+			<text><![CDATA[ELECTROMART]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="35" splitType="Stretch">
+		<element kind="staticText" uuid="0a7a5d9f-6569-4a39-88dc-f59f78b20599" x="10" y="0" width="100" height="30" fontSize="16.0" hTextAlign="Center">
+			<text><![CDATA[ORDER ID]]></text>
+		</element>
+		<element kind="staticText" uuid="8d39511a-c488-40b3-a713-e576d59468ee" x="150" y="0" width="100" height="30" fontSize="16.0" hTextAlign="Center">
+			<text><![CDATA[ITEM ID]]></text>
+		</element>
+		<element kind="staticText" uuid="4896f3df-de4a-4af3-85a0-72bfe22f1136" x="310" y="0" width="100" height="30" fontSize="16.0" hTextAlign="Center">
+			<text><![CDATA[UNIT PRICE]]></text>
+		</element>
+		<element kind="staticText" uuid="e318f94a-779b-4863-9c74-9d337fe1cb9a" x="450" y="0" width="100" height="30" fontSize="16.0" hTextAlign="Center">
+			<text><![CDATA[QTY]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="70" splitType="Stretch">
+			<element kind="textField" uuid="1fd6da27-d00e-4169-b539-d63d1adaa6ce" x="20" y="10" width="70" height="30" fontSize="14.0">
+				<expression><![CDATA[$F{ORDER_ID}]]></expression>
+			</element>
+			<element kind="textField" uuid="674f3d4e-79a9-47a6-9765-0599d9112b0d" x="160" y="10" width="90" height="30" fontSize="14.0">
+				<expression><![CDATA[$F{ITEM_ID}]]></expression>
+			</element>
+			<element kind="textField" uuid="d7aa9734-103c-4dd5-82e0-62f72673f893" x="310" y="10" width="70" height="30" fontSize="14.0">
+				<expression><![CDATA[$F{UNIT_PRICE}]]></expression>
+			</element>
+			<element kind="textField" uuid="83e7dcca-83b3-4860-b5bb-3e69f0498b81" x="450" y="20" width="90" height="30" fontSize="14.0">
+				<expression><![CDATA[$F{QTY}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="40" splitType="Stretch">
+		<element kind="staticText" uuid="8d5a7315-4ff7-4975-a79e-9a905a7c59ac" x="180" y="10" width="200" height="30" fontSize="13.0" bold="true" italic="true" hTextAlign="Center">
+			<text><![CDATA[THANK YOU!.COME AGAIN]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="5" splitType="Stretch"/>
+	<summary height="11" splitType="Stretch"/>
+</jasperReport>
